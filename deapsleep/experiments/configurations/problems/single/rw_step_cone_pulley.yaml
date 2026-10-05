@@ -1,0 +1,17 @@
+# rw_step_cone_pulley (CEC2020 RC23: 5 variables, 8 inequalities, 3 equalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 16.06986872
+problem: rw_step_cone_pulley
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+    grad_repair: 0.3
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_step_cone_pulley

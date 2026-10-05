@@ -1,0 +1,16 @@
+# rw_speed_reducer (CEC2020 RC15: 7 variables, 11 inequalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 2994.424466
+problem: rw_speed_reducer
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_speed_reducer

@@ -1,0 +1,16 @@
+# rw_clutch_brake (CEC2020 RC21: 5 variables, 8 inequalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 0.2352424579
+problem: rw_clutch_brake
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_clutch_brake

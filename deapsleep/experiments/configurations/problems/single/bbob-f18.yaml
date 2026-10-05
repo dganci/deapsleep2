@@ -1,0 +1,6 @@
+problem: bbob-f18
+n_var: 10
+instance: '1'
+base:
+  initparams:
+    pop_size: 200

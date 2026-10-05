@@ -1,0 +1,9 @@
+# IDrop.
+# Per-variable deactivation before the evaluation, + IPW correction.
+# Variation operators are applied to the active variables only, and the inactive ones are copied from the parent.
+base:
+  evolparams:
+    indD_rate: 0.25
+    indD_strg: substitute
+    indD_ipw: true
+    indD_cx: true

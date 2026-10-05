@@ -1,0 +1,7 @@
+problem: griewank
+n_var: 2
+base:
+  initparams:
+    pop_size: 200
+  evolparams:
+    save_pop: true

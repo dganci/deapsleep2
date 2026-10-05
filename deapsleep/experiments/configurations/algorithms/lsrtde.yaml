@@ -1,0 +1,10 @@
+base:
+  evolparams:
+    H_mem: 5
+    kp: 3.0
+    sigma_F: 0.02
+    sigma_CR: 0.05
+    sr_init: 0.5
+    n_min: 4
+    mCR_init: 1.0
+    adapt_source: full

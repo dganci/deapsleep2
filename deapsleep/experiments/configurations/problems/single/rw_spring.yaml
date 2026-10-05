@@ -1,0 +1,16 @@
+# rw_spring (CEC2020 RC17: 3 variables, 4 inequalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 0.01266523279
+problem: rw_spring
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_spring

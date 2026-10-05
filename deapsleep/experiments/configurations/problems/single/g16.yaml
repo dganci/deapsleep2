@@ -1,0 +1,13 @@
+# g16 (38 inequalities, 0 equalities, optimum -1.9051552586)
+optimum: -1.9051552586
+problem: g16
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

@@ -1,0 +1,11 @@
+# Layer shared by every comparison. Precedence: defaults < algorithm < problem < command line.
+version1: baseline
+version2: null
+aggregation_op: median
+save_full: false
+stat: min
+symlog_thresh: null
+y_upper_range: null
+y_lower_range: null
+n_obj: 2      # override with --n_obj=3 on the DTLZ problems
+P: 12

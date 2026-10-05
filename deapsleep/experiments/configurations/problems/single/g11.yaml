@@ -1,0 +1,13 @@
+# g11 (1 equality, optimum 0.7499000000)
+optimum: 0.7499000000
+problem: g11
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

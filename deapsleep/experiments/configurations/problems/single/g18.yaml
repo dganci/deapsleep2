@@ -1,0 +1,14 @@
+# g18 (13 inequalities, optimum -0.8660254038)
+# Suggested strategy: --constraints deb (see CONSTRAINTS.md)
+optimum: -0.8660254038
+problem: g18
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

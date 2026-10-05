@@ -1,0 +1,13 @@
+# g4 (6 inequalities, 0 equalities, optimum -30665.5386717834)
+optimum: -30665.5386717834
+problem: g4
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

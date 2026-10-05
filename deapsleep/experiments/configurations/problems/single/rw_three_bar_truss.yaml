@@ -1,0 +1,16 @@
+# rw_three_bar_truss (CEC2020 RC20: 2 variables, 3 inequalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 263.8958434
+problem: rw_three_bar_truss
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_three_bar_truss

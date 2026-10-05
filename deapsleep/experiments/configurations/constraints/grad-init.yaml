@@ -1,0 +1,14 @@
+# Constraint handling:
+# grad plus a projection of the initial population onto the feasible manifold.
+# Used for: >3 equalities, where no sampler lands on it by chance.
+base:
+  evolparams:
+    constraint_handling: deb
+    eps_level: true
+    eps_theta: 0.2
+    eps_Tc: 0.2
+    eps_cp: 5.0
+    grad_repair: 0.1
+    grad_steps: 2
+    grad_init: true
+    grad_init_steps: 30

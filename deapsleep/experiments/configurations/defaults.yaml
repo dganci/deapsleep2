@@ -1,0 +1,41 @@
+# Layer shared by every experiment. Precedence: defaults < algorithm < problem < command line.
+n_runs: 30
+seed: 42
+use_opt_config: false
+save_results: true
+aggregation_op: median
+version: baseline
+n_var: null
+base:
+  initparams:
+    ind_type: list
+    pop_type: list
+    weights:
+    - -1.0
+    pop_size: auto
+  evolparams:
+    algorithm: ga
+    n_obj: 1
+    hof: 20
+    budget: null
+    ngen: 1000
+    constraint_handling: deb
+    eps_level: false
+    p_exempt: 0.0
+    # annealing of a dropout rate given as [start, end]: the
+    # half-life is a fraction of the run horizon, q0 the chance of a
+    # random upward nudge and delta0 its size. Ignored when the rate
+    # is a single number. Declared here rather than left as a
+    # getattr default so that --half_lif=0.2 is a visible mistake.
+    half_life: 0.1
+    q0: 0.25
+    delta0: 0.25
+    save_pop: false
+    statparams:
+    - mean
+    - std
+    - min
+    - max
+    - med
+    - q1
+    - q3

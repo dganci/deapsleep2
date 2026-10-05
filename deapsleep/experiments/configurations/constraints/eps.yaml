@@ -1,0 +1,12 @@
+# Constraint handling: 
+# deb plus the dynamic tolerance eps(t) (Takahama & Sakai 2006). 
+# Used for: from 2 to 5 equalities.
+base:
+  evolparams:
+    constraint_handling: deb
+    eps_level: true
+    eps_theta: 0.2
+    eps_Tc: 0.2
+    eps_cp: 5.0
+    grad_repair: 0.0
+    grad_init: false

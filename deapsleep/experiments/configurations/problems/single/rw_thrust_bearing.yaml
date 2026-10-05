@@ -1,0 +1,16 @@
+# rw_thrust_bearing (CEC2020 RC25: 4 variables, 7 inequalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 1625.442809
+problem: rw_thrust_bearing
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_thrust_bearing

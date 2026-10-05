@@ -1,0 +1,6 @@
+*.sbatch text eol=lf
+*.sh     text eol=lf
+*.env    text eol=lf
+
+campaign/references/*.csv -text
+deapsleep/src/problems/**/*.txt -text

@@ -1,0 +1,16 @@
+# g22 (1 inequalities, 19 equalities, optimum 236.4309755040)
+optimum: 236.4309755040
+problem: g22
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10
+    grad_init: true
+    grad_init_steps: 60
+    grad_repair: 0.3

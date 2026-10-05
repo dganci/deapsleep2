@@ -1,0 +1,16 @@
+problem: tsp
+n_var: 30
+base:
+  initparams:
+    pop_size: 200
+    is_permutation: true
+  evolparams:
+    mate: cxOrdered
+    mutate: mutShuffleIndexes
+    mutpb: 0.03
+    ngen: 100
+    indD_strg: permute_tsp
+    before_evaluation_repair: repair_start_from_zero
+    after_variation_repair: repair_start_from_zero
+additional:
+  generator: pymoo.problems.single.traveling_salesman.create_random_tsp_problem

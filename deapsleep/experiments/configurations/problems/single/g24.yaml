@@ -1,0 +1,13 @@
+# g24 (2 inequalities, optimum -5.5080132716)
+optimum: -5.5080132716
+problem: g24
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env/
+.venv/
+ENV/
+env/
+# the name this repository actually uses. The three spellings above were here
+# and this one was not, so a COPY would have carried the whole environment in.
+venv/
+.git/
+.gitignore
+*.log
+*.tmp
+*.swp
+*.ipynb
+cache/
+outputs/
+results/
+campaign/figures/
+campaign/tables/
+logs/

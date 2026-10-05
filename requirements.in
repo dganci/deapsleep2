@@ -1,0 +1,25 @@
+# pip-compile requirements.in
+# Python >= 3.11
+
+deap
+matplotlib
+moocore        # for hypervolume
+numpy
+pandas
+pymoo
+pyyaml
+scipy
+seaborn
+tabulate
+tqdm
+
+cma>=4.0
+
+optuna
+
+coco-experiment
+cocopp
+
+setuptools>=64
+
+pytest

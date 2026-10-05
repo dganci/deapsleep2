@@ -1,0 +1,16 @@
+problem: knp
+n_var: 30
+base:
+  initparams:
+    pop_size: 200
+  evolparams:
+    mutate: mutFlipBit
+    mutpb: 0.03
+    ngen: 20
+    penalty_factor: 100
+    indD_strg: bit_rearrange
+additional:
+  generator: pymoo.problems.single.knapsack.create_random_knapsack_problem
+  W: null
+  P: null
+  C: null

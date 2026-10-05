@@ -1,0 +1,16 @@
+# g23 (2 inequalities, 4 equalities, optimum -400.0551000000)
+optimum: -400.0551000000
+problem: g23
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10
+    grad_init: true
+    grad_init_steps: 60
+    grad_repair: 0.3

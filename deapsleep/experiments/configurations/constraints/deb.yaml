@@ -1,0 +1,9 @@
+# Constraint handling: Deb (2000)
+# A feasible point beats an infeasible one, then the objective decides, then the violation.
+# Used for: inequalities and at most one equality.
+base:
+  evolparams:
+    constraint_handling: deb
+    eps_level: false
+    grad_repair: 0.0
+    grad_init: false

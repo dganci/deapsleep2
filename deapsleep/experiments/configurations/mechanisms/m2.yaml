@@ -1,0 +1,4 @@
+# Variation submechanism: variation is restricted to a subspace, with a rate of its own.
+base:
+  evolparams:
+    cxD_rate: 0.25

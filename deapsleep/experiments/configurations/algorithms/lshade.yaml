@@ -1,0 +1,9 @@
+base:
+  evolparams:
+    H_mem: 6
+    mF_init: 0.5
+    mCR_init: 0.5
+    p_best: 0.11
+    arc_rate: 2.6
+    n_min: 4
+    selection_mode: generational

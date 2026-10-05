@@ -1,0 +1,19 @@
+# Official CEC2017 suite: 30 shifted, rotated, hybrid, composed and not separable functions.
+# Pick the function with --func_num=N (1..30; F2 is excluded from the rankings).
+# Data: python -c "from deapsleep.src.problems.cec2017 import fetch_data; fetch_data(dims=(10,30))"
+problem: cec2017
+n_var: 10
+n_runs: 51 # Awad et al. 2016 sec. 2.2
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: true
+    indD_strg: expectation
+    indD_ipw: false
+additional:
+  generator: deapsleep.src.problems.cec2017.problem.cec2017
+  func_num: 1

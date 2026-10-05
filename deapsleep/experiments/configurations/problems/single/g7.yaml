@@ -1,0 +1,13 @@
+# g7 (8 inequalities, 0 equalities, optimum 24.3062090681)
+optimum: 24.3062090681
+problem: g7
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

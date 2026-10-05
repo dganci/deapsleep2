@@ -1,0 +1,48 @@
+estimator	single.sphere	sphere	ga_base_D10	ga	-	51	100000	218000	--n_var=10 --cec_checkpoints=True
+estimator	single.sphere	sphere	ga_idrop-sub-ipw_D10	ga	idrop	51	100000	218000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.sphere	sphere	ga_idrop-sub-raw_D10	ga	idrop	51	100000	218000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.sphere	sphere	ga_idrop-exp-raw_D10	ga	idrop	51	100000	218000	--n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.sphere	sphere	lshade_base_D10	lshade	-	51	100000	218000	--n_var=10 --cec_checkpoints=True
+estimator	single.sphere	sphere	lshade_idrop-sub-ipw_D10	lshade	idrop	51	100000	218000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.sphere	sphere	lshade_idrop-sub-raw_D10	lshade	idrop	51	100000	218000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.sphere	sphere	lshade_idrop-exp-raw_D10	lshade	idrop	51	100000	218000	--n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.rastrigin	rastrigin	ga_base_D10	ga	-	51	100000	197000	--n_var=10 --cec_checkpoints=True
+estimator	single.rastrigin	rastrigin	ga_idrop-sub-ipw_D10	ga	idrop	51	100000	197000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.rastrigin	rastrigin	ga_idrop-sub-raw_D10	ga	idrop	51	100000	197000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.rastrigin	rastrigin	ga_idrop-exp-raw_D10	ga	idrop	51	100000	197000	--n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.rastrigin	rastrigin	lshade_base_D10	lshade	-	51	100000	197000	--n_var=10 --cec_checkpoints=True
+estimator	single.rastrigin	rastrigin	lshade_idrop-sub-ipw_D10	lshade	idrop	51	100000	197000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.rastrigin	rastrigin	lshade_idrop-sub-raw_D10	lshade	idrop	51	100000	197000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.rastrigin	rastrigin	lshade_idrop-exp-raw_D10	lshade	idrop	51	100000	197000	--n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.schwefel	schwefel	ga_base_D10	ga	-	51	100000	215000	--n_var=10 --cec_checkpoints=True
+estimator	single.schwefel	schwefel	ga_idrop-sub-ipw_D10	ga	idrop	51	100000	215000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.schwefel	schwefel	ga_idrop-sub-raw_D10	ga	idrop	51	100000	215000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.schwefel	schwefel	ga_idrop-exp-raw_D10	ga	idrop	51	100000	215000	--n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.schwefel	schwefel	lshade_base_D10	lshade	-	51	100000	215000	--n_var=10 --cec_checkpoints=True
+estimator	single.schwefel	schwefel	lshade_idrop-sub-ipw_D10	lshade	idrop	51	100000	215000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.schwefel	schwefel	lshade_idrop-sub-raw_D10	lshade	idrop	51	100000	215000	--n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.schwefel	schwefel	lshade_idrop-exp-raw_D10	lshade	idrop	51	100000	215000	--n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.sphere	sphere	ga_base_D30	ga	-	51	300000	219000	--n_var=30 --cec_checkpoints=True
+estimator	single.sphere	sphere	ga_idrop-sub-ipw_D30	ga	idrop	51	300000	219000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.sphere	sphere	ga_idrop-sub-raw_D30	ga	idrop	51	300000	219000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.sphere	sphere	ga_idrop-exp-raw_D30	ga	idrop	51	300000	219000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.sphere	sphere	lshade_base_D30	lshade	-	51	300000	219000	--n_var=30 --cec_checkpoints=True
+estimator	single.sphere	sphere	lshade_idrop-sub-ipw_D30	lshade	idrop	51	300000	219000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.sphere	sphere	lshade_idrop-sub-raw_D30	lshade	idrop	51	300000	219000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.sphere	sphere	lshade_idrop-exp-raw_D30	lshade	idrop	51	300000	219000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.rastrigin	rastrigin	ga_base_D30	ga	-	51	300000	198000	--n_var=30 --cec_checkpoints=True
+estimator	single.rastrigin	rastrigin	ga_idrop-sub-ipw_D30	ga	idrop	51	300000	198000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.rastrigin	rastrigin	ga_idrop-sub-raw_D30	ga	idrop	51	300000	198000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.rastrigin	rastrigin	ga_idrop-exp-raw_D30	ga	idrop	51	300000	198000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.rastrigin	rastrigin	lshade_base_D30	lshade	-	51	300000	198000	--n_var=30 --cec_checkpoints=True
+estimator	single.rastrigin	rastrigin	lshade_idrop-sub-ipw_D30	lshade	idrop	51	300000	198000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.rastrigin	rastrigin	lshade_idrop-sub-raw_D30	lshade	idrop	51	300000	198000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.rastrigin	rastrigin	lshade_idrop-exp-raw_D30	lshade	idrop	51	300000	198000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.schwefel	schwefel	ga_base_D30	ga	-	51	300000	216000	--n_var=30 --cec_checkpoints=True
+estimator	single.schwefel	schwefel	ga_idrop-sub-ipw_D30	ga	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.schwefel	schwefel	ga_idrop-sub-raw_D30	ga	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.schwefel	schwefel	ga_idrop-exp-raw_D30	ga	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.schwefel	schwefel	lshade_base_D30	lshade	-	51	300000	216000	--n_var=30 --cec_checkpoints=True
+estimator	single.schwefel	schwefel	lshade_idrop-sub-ipw_D30	lshade	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.schwefel	schwefel	lshade_idrop-sub-raw_D30	lshade	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.schwefel	schwefel	lshade_idrop-exp-raw_D30	lshade	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false

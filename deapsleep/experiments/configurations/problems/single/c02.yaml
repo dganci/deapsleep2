@@ -1,0 +1,19 @@
+# c02 (CEC2017 constrained: 1 inequality, no equalities, x in [-100, 100]^D).
+# Wu, Mallipeddi & Suganthan 2017; the suite CEC2024-2026 rank on.
+# Data: python -c "from deapsleep.src.problems.cec2017c import import_data; import_data('~/CEC2017')"
+problem: c02
+n_var: 30
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 600000
+    hof: 10
+    cec_checkpoints: cec2017c
+    indD_strg: expectation
+    indD_ipw: false
+additional:
+  generator: deapsleep.src.problems.cec2017c.problem.cec2017c
+  func_num: 2

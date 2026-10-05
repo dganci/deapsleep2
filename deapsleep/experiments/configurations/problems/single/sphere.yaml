@@ -1,0 +1,5 @@
+problem: sphere
+n_var: 2
+base:
+  initparams:
+    pop_size: 200

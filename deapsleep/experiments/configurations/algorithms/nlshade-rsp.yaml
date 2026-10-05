@@ -1,0 +1,18 @@
+base:
+  evolparams:
+    arc_rate: 2.1
+    mF_init: 0.2
+    mCR_init: 0.2
+    pA_init: 0.5
+    cr_to_one: true
+    kp: 1.0
+    pb_max: 0.4
+    pb_min: 0.2
+    c_memory: 0.5
+    memory_update: code
+    n_min: 4
+    archive_prob_semantics: text
+    # Eq. (14) does not say whether the improvement it counts is absolute
+    # or relative to the parent; 'code' is Minion's reading. See PORTING.md
+    archive_gain: text
+    selection_mode: generational

@@ -1,0 +1,13 @@
+# g1 (9 inequalities, 0 equalities, optimum -15.0000000000)
+optimum: -15.0000000000
+problem: g1
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

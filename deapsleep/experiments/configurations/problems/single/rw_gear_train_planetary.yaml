@@ -1,0 +1,17 @@
+# rw_gear_train_planetary (CEC2020 RC22: 9 variables, 10 inequalities, 1 equalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 0.5257687075
+problem: rw_gear_train_planetary
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+    grad_repair: 0.3
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_gear_train_planetary

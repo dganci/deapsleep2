@@ -1,0 +1,25 @@
+problem: welded_beam
+n_var: null
+n_runs: 30
+base:
+  initparams:
+    pop_size: 200
+    weights:
+    - -1.0
+    - -1.0
+  evolparams:
+    algorithm: ga
+    n_obj: 2
+    indD_strg: expectation
+    indD_ipw: false
+    ngen: 500
+    mate: cxSimulatedBinaryBounded
+    eta_cx: 15
+    cxpb: 0.9
+    mutate: mutPolynomialBounded
+    eta_mut: 20
+    mutpb: 0.3
+    indpb: 0.25
+    select: selNSGA2
+    nd: standard
+    replacement_operator: mu_plus_lambda_nsga2

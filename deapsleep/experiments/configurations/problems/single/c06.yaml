@@ -1,0 +1,27 @@
+# c06 (CEC2017 constrained: no inequalities, 6 equalities, x in [-20, 20]^D).
+# Wu, Mallipeddi & Suganthan 2017; the suite CEC2024-2026 rank on.
+# Data: python -c "from deapsleep.src.problems.cec2017c import import_data; import_data('~/CEC2017')"
+problem: c06
+n_var: 30
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 600000
+    hof: 10
+    cec_checkpoints: cec2017c
+    indD_strg: expectation
+    indD_ipw: false
+    # c06 is the only one of the twenty-eight with six equalities, and the
+    # only one that also repairs the initial population: a random start in
+    # [-20, 20]^30 satisfies none of the six, and the run spends its early
+    # budget finding the manifold instead of searching along it. The
+    # g-suite problems with as many equalities carry the same pair.
+    grad_init: true
+    grad_init_steps: 60
+    grad_repair: 0.3
+additional:
+  generator: deapsleep.src.problems.cec2017c.problem.cec2017c
+  func_num: 6

@@ -1,0 +1,25 @@
+problem: zdt4
+n_var: 10
+n_runs: 30
+base:
+  initparams:
+    weights:
+    - -1.0
+    - -1.0
+    pop_size: 200
+  evolparams:
+    algorithm: ga
+    ngen: 500
+    n_obj: 2
+    indD_strg: expectation
+    indD_ipw: false
+    mate: cxSimulatedBinaryBounded
+    eta_cx: 15
+    cxpb: 0.9
+    mutate: mutPolynomialBounded
+    eta_mut: 20
+    mutpb: 0.3
+    indpb: 0.1
+    select: selNSGA2
+    replacement_operator: mu_plus_lambda_nsga2
+    nd: standard

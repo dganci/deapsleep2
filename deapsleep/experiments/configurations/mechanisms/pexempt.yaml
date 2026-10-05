@@ -1,0 +1,6 @@
+# Dropout-exemption. 
+# Exempts individuals from IDrop, leaving them in the loop.
+# It always composes with IDrop.
+base:
+  evolparams:
+    p_exempt: 0.25

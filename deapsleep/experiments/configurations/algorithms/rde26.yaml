@@ -1,0 +1,16 @@
+base:
+  evolparams:
+    H_mem: 5
+    kp: 3.0
+    sigma_F: 0.02
+    sigma_CR: 0.05
+    sr_init: 0.5
+    n_min: 4
+    mCR_init: 1.0
+    mF_init: 1.0
+    eb_rate_init: 0.7
+    eb_early_frac: 0.6     # the branch opens earlier than RDEx's 0.7
+    p_perturb: 0.02        # rarely, against RDEx's 0.4
+    eb_gate_scaled: true
+    repair_perturbed: true
+    adapt_source: full

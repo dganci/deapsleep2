@@ -1,0 +1,8 @@
+# IDrop submechanism: variation is decoupled from the evaluation.
+# Useful for the ablation test, i.e. to isolate the effect of the noisy fitness alone.
+base:
+  evolparams:
+    indD_rate: 0.25
+    indD_strg: substitute
+    indD_ipw: true
+    indD_cx: false

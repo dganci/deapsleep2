@@ -1,0 +1,12 @@
+base:
+  evolparams:
+    mate: cxOnePoint
+    cxpb: 0.75
+    mutate: mutGaussian
+    mu: 0
+    sigma: 0.5
+    mutpb: 0.1
+    indpb: 0.75
+    select: selTournament
+    tournsize: 2
+    replacement_operator: mu_plus_lambda

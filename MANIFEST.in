@@ -1,0 +1,18 @@
+include README.md
+include LICENSE.txt
+include requirements.txt
+include ruff.toml
+include pytest.ini
+include pyproject.toml
+include requirements.in
+include *.md
+
+recursive-include deapsleep/experiments *.yaml
+
+recursive-include deapsleep/src/problems *.cpp *.h *.txt
+prune deapsleep/src/problems/*/_build
+
+recursive-include campaign *.py *.sbatch *.md *.tsv *.csv
+recursive-include scripts *.py
+
+global-exclude __pycache__ *.py[cod] *.so

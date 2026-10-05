@@ -1,0 +1,6 @@
+# PDrop.
+# Whole individuals held out; the restoration takes the place of the usual replacement step.
+base:
+  evolparams:
+    popD_rate: 0.25
+    popD_strg: 1 # full restoration

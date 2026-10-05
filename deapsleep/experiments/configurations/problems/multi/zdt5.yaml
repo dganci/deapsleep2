@@ -1,0 +1,24 @@
+problem: zdt5
+n_var: 80
+n_runs: 30
+base:
+  initparams:
+    weights:
+    - -1.0
+    - -1.0
+    pop_size: 200
+  evolparams:
+    algorithm: ga
+    ngen: 500
+    n_obj: 2
+    mate: cxUniform
+    cxpb: 0.9
+    mutate: mutFlipBit
+    mutpb: 0.3
+    indpb: 0.0125
+    select: selNSGA2
+    replacement_operator: mu_plus_lambda_nsga2
+    nd: standard
+    # bit_rearrange puts a random bit where a dropped one was
+    indD_strg: bit_rearrange
+    indD_ipw: false

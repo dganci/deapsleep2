@@ -1,0 +1,16 @@
+# rw_pressure_vessel (CEC2020 RC18: 4 variables, 4 inequalities)
+# Kumar et al., SWEVO 56 (2020) 100693; published optimum 5885.332774
+problem: rw_pressure_vessel
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 100000
+    hof: 10
+    cec_checkpoints: cec2017c
+additional:
+  generator: deapsleep.src.problems.rwcec2020.rwcec2020
+  name: rw_pressure_vessel

@@ -1,0 +1,7 @@
+# Constraint handling: 
+# static penalty (constraint-handling baseline). 
+# the outcome depends on the coefficient, and the comparison is not scale-free.
+base:
+  evolparams:
+    constraint_handling: penalty
+    penalty_factor: 1000.0

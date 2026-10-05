@@ -1,0 +1,13 @@
+# g19 (5 inequalities, 0 equalities, optimum 32.6555929502)
+optimum: 32.6555929502
+problem: g19
+n_var: null
+n_runs: 25
+base:
+  initparams:
+    pop_size: auto
+  evolparams:
+    algorithm: lshade
+    budget: 500000
+    cec_checkpoints: cec2006
+    hof: 10

@@ -1,0 +1,39 @@
+# Deb, Thiele, Laumanns & Zitzler (2002); Deb & Jain (2014) setting.
+problem: dtlz2_m8
+n_var: 17
+n_runs: 30
+base:
+  initparams:
+    weights:
+    - -1.0
+    - -1.0
+    - -1.0
+    - -1.0
+    - -1.0
+    - -1.0
+    - -1.0
+    - -1.0
+    # the smallest multiple of four not less than H, Deb & Jain sec. IV-A: the
+    # population is fixed by the lattice, not chosen
+    pop_size: 156
+  evolparams:
+    algorithm: ga
+    ngen: 500
+    n_obj: 8
+    mate: cxSimulatedBinaryBounded
+    eta_cx: 15
+    cxpb: 0.9
+    mutate: mutPolynomialBounded
+    eta_mut: 20
+    mutpb: 0.3
+    indpb: 0.0588
+    # random mating selection, Deb & Jain sec. IV
+    select: selRandom
+    replacement_operator: mu_plus_lambda_nsga3
+    nd: log
+    indD_strg: expectation
+    indD_ipw: false
+additional:
+  generator: deapsleep.src.problems.manyobjective.dtlz
+  kind: dtlz2
+  n_obj: 8
