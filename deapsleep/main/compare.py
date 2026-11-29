@@ -5,6 +5,7 @@ import numpy as np
 import deapsleep.main as d_
 from warnings import warn
 from deap.tools import uniform_reference_points
+from deapsleep.src.core._evolver_constraints import ConstraintMixin
 from utils.paths import RESULTS_DIR
 from utils.utils import ref_front
 from ._compare_reports import ReportMixin
@@ -18,6 +19,13 @@ def single_objective_optimum(problem, targets):
     if f_star is not None:
         return float(f_star)
     return None if targets is None else float(np.ravel(targets)[0])
+
+def generations_run(loglist, optimum=None, tol=ConstraintMixin.TARGET_TOL):
+    '''The generations a version ran to, read off its runs that did not stop at the target.'''
+    full = [len(lg) for lg in loglist
+            if optimum is None or 'min' not in lg[-1]
+            or float(np.ravel(lg[-1]['min'])[0]) - optimum > tol]
+    return max(full) if full else None
 
 class Compare(ReportMixin):
 
@@ -73,13 +81,18 @@ class Compare(ReportMixin):
                 f'{self.v1} has {p1.n_var}, {self.v2} has {p2.n_var}.'
             )
         self.n_var = p1.n_var
+        self.ref_front = ref_front(p1)
+        self.targets = None if self.ref_front is None else self.ref_front.min(axis=0)
+        self.optimum = single_objective_optimum(p1, self.targets)
         log1, log2 = agg_logs[self.v1], agg_logs[self.v2]
         if 'nevals' in log1[-1] and 'nevals' in log2[-1]:
             b1, b2 = log1[-1]['nevals'], log2[-1]['nevals']
             gen = max((max(np.diff([r['nevals'] for r in lg]), default=0)
                        for lg in (log1, log2)), default=0)
+            optimum = self.optimum if self.probtype == 'single' else None
+            g1, g2 = (generations_run(loglists[v], optimum) for v in (self.v1, self.v2))
             if abs(b1 - b2) > max(gen, 0.05 * max(b1, b2)):
-                if len(log1) != len(log2):
+                if None not in (g1, g2) and g1 != g2:
                     raise ValueError(
                         f'Cannot compare versions with different evaluation budgets: '
                         f'{self.v1} used {b1:.0f}, {self.v2} used {b2:.0f}.'
@@ -97,10 +110,6 @@ class Compare(ReportMixin):
             )
         self.n_gen = int(log1[-1]['gen']) + 1 if 'gen' in log1[-1] else len(log1)
         self.evaluate = p1.evaluate
-        self.ref_front = ref_front(p1)
-        self.targets = None if self.ref_front is None else self.ref_front.min(axis=0)
-
-        self.optimum = single_objective_optimum(p1, self.targets)
         if self.probtype == 'single' and self.optimum is not None:
             self.targets = np.asarray([self.optimum], float)
 
@@ -160,6 +169,10 @@ if __name__ == '__main__':
     args, remaining = parser.parse_known_args()
     if args.internal:
         params = d_.load_internal(args.config, configtype='evalconfig')
+        # a BBOB function's results folder carries the instance its own layer ran
+        instance = d_.load_internal(args.config).get('instance')
+        if instance is not None:
+            params.setdefault('instance', instance)
     else:
         params = d_.load_yaml(args.config)
 

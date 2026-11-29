@@ -1,4 +1,5 @@
-# Deb, Thiele, Laumanns & Zitzler (2002), Deb & Jain (2014) setting.
+# Deb & Jain (2014): NSGA-III, N from Table I and the generations of their DTLZ
+# table, SBX (p = 1, eta = 30), polynomial mutation (1/n, eta = 20).
 problem: dtlz1_m8
 n_var: 12
 n_runs: 30
@@ -18,14 +19,14 @@ base:
     pop_size: 156
   evolparams:
     algorithm: ga
-    ngen: 500
+    ngen: 750
     n_obj: 8
     mate: cxSimulatedBinaryBounded
-    eta_cx: 15
-    cxpb: 0.9
+    eta_cx: 30
+    cxpb: 1.0
     mutate: mutPolynomialBounded
     eta_mut: 20
-    mutpb: 0.3
+    mutpb: 1.0
     indpb: 0.0833
     # random mating selection, Deb & Jain sec. IV
     select: selRandom

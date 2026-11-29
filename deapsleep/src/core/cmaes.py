@@ -116,24 +116,25 @@ class CMAESEvolver(Evolver):
         Z = np.random.randn(self.lambda_, self.D)
         steps = self.sigma * (Z @ (self.B * self.Dg).T)
 
+        self._plans = [None] * self.lambda_
         if getattr(self.problem, 'use_cx_dropout', False):
             for k in range(self.lambda_):
-                steps[k] = np.where(self.problem._cx_mask(), steps[k], 0.0)
+                steps[k] = np.where(self._cx_mask(self.D), steps[k], 0.0)
+                self._plans[k] = self._shared
 
         return np.clip(self.m + steps, self.xl, self.xu)
 
-    def _evaluate_batch(self, X: np.ndarray, dropout: bool, p_ex: float = 0.0):
-        '''Evaluate a candidate matrix.'''
+    def _evaluate_batch(self, X: np.ndarray, dropout: bool, p_ex: float = 0.0, plans=None):
+        '''Evaluate a candidate matrix, each row under the mask planned for it if any.'''
         inds = []
-        for row in X:
+        for k, row in enumerate(X):
             ind = self.toolbox.clone(self.pop[0])
             ind[:] = row.tolist()
             if ind.fitness.valid:
                 del ind.fitness.values
-            inds.append(ind)
+            inds.append(self._wear_mask(ind, plans[k]) if plans else ind)
         noisy = dropout and self.isindD
-        exempt = (np.random.rand(len(inds)) < p_ex if noisy and p_ex > 0.0
-                  else np.zeros(len(inds), dtype=bool))
+        exempt = self._exemptions(inds, p_ex if noisy else 0.0)
         self._set_dropout(False)
         n = self._evalInvalid([i for i, e in zip(inds, exempt) if e])
         self._set_dropout(noisy)
@@ -151,7 +152,7 @@ class CMAESEvolver(Evolver):
         self._update_eigen()
         X = self._sample()
 
-        inds, n = self._evaluate_batch(X, dropout=True, p_ex=p_ex)
+        inds, n = self._evaluate_batch(X, dropout=True, p_ex=p_ex, plans=self._plans)
         gen_evals += n
         f_screen = np.array([float(np.ravel(i.fitness.values)[0]) for i in inds])
         order = self._order_of(inds)

@@ -92,6 +92,8 @@ class IndividualDropout(Problem):
         self.f_bias = float(f_bias)
 
         self.use_cx_dropout = False
+        #: Set per individual when M2 shares M1's mask; None means draw one.
+        self.pinned_mask = None
         self.cx_rate = 0.0
         self.cx_from_eval = False
         self.is_permutation = bool(is_permutation)
@@ -148,6 +150,10 @@ class IndividualDropout(Problem):
                        for j in range(k))
         return q + r * repaired
 
+    def can_drop(self) -> bool:
+        '''False on a problem no larger than what every mask keeps: IDrop is then its baseline.'''
+        return int(self.n_var) > self.MIN_KEEP
+
     def _active(self, ind):
         '''The evaluation mask of this individual, when M2 is riding on M1.'''
         if not self.cx_from_eval:
@@ -173,11 +179,19 @@ class IndividualDropout(Problem):
             x_tmp[i] = 0
             tmp_out = {'F': None, 'G': None, 'H': None}
             self._eval_inner(x_tmp.reshape(1, -1), tmp_out)
-            if np.all(np.asarray(tmp_out['F']) < self.ZERO_TOL):
+            if np.all(np.abs(np.asarray(tmp_out['F'])) < self.ZERO_TOL):
                 crits.append(i)
         self._critical_idxs = set(crits)
         self._prepare_done = True
         self.extra_evals += self.problem.n_var
+
+    def substitution_vector(self, x) -> np.ndarray:
+        '''The 0/1 value the "substitute" strategy fills a dropped variable with.'''
+        if not self._prepare_done:
+            self._prepare(x)
+        sub = np.zeros(self.problem.n_var, dtype=int)
+        sub[np.fromiter(sorted(self._critical_idxs), dtype=int)] = 1
+        return sub
 
     def pending_extra(self) -> int:
         '''Objective calls this wrapper is about to make on its own account.'''
@@ -199,7 +213,8 @@ class IndividualDropout(Problem):
                 f'hands back belongs to that point - and got '
                 f'{np.atleast_2d(x).shape[0]} rows.')
 
-        mask = self._generate_mask()
+        mask = (self._generate_mask() if self.pinned_mask is None
+                else np.asarray(self.pinned_mask, bool))
         dropped = np.where(~mask)[0]
 
         if self.strg == 'remove':
@@ -214,10 +229,7 @@ class IndividualDropout(Problem):
             sub_x = np.array(x, copy=True).reshape(-1)
 
             if self.strg == 'substitute':
-                if not self._prepare_done:
-                    self._prepare(sub_x)
-                for i in dropped:
-                    sub_x[i] = 1 if i in self._critical_idxs else 0
+                sub_x[dropped] = self.substitution_vector(sub_x)[dropped]
 
             elif self.strg == 'expectation':
                 ref = self.ref_values

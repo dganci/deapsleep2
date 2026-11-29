@@ -8,7 +8,7 @@ POPSIZE = { # according to each host's original paper
     'rde26':       lambda D: int(round(14.5 * D)),
     'de':          lambda D: int(round(18 * D)),
     'cmaes':       lambda D: 4 + int(np.floor(3 * np.log(D))),
-    'ga':          lambda D: 100
+    'ga':          lambda D: 200
 }
 
 def popsize(host: str, dim: int) -> int:

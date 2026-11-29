@@ -6,3 +6,5 @@ base:
     pop_size: 200
   evolparams:
     save_pop: true
+    # f* of instance 1: the IPW correction rescales the fitness net of it
+    f_bias: 6.87

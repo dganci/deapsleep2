@@ -7,6 +7,8 @@ def cells(tab: pd.DataFrame) -> pd.Series:
 
 ABLATION_BASE = 'abl-000'
 
+ESTIMATOR = ('idrop-sub-ipw', 'idrop-sub-raw', 'idrop-exp-raw')
+
 def design_of(method: str, rate=None) -> tuple[str, str]:
     '''The design a method belongs to, and the baseline that design is read against.'''
     name = str(method)
@@ -14,7 +16,7 @@ def design_of(method: str, rate=None) -> tuple[str, str]:
         return 'ablation', ABLATION_BASE
     if rate is not None and not pd.isna(rate):
         return 'rates', 'base'
-    if name.startswith('idrop-'):
+    if name in ESTIMATOR:
         return 'estimator', 'base'
     return 'main', 'base'
 

@@ -9,11 +9,21 @@ class EvaluationMixin:
         '''Evaluation operator.'''
         X = np.asarray(individual, dtype=self.problem.vtype).reshape(1, -1)
 
-        out = self.problem.evaluate(
-            X,
-            return_as_dictionary=True,
-            use_dropout=self.problem.use_dropout
-        )
+        # under a shared mask the host has already drawn the subspace and hung
+        # it on the individual, so the scoring reads the one the variation used
+        pin = getattr(individual, 'cx_mask', None)
+        shares = pin is not None and hasattr(self.problem, 'pinned_mask')
+        if shares:
+            self.problem.pinned_mask = np.asarray(pin, bool)
+        try:
+            out = self.problem.evaluate(
+                X,
+                return_as_dictionary=True,
+                use_dropout=self.problem.use_dropout
+            )
+        finally:
+            if shares:
+                self.problem.pinned_mask = None
 
         F = out['F'][0] if isinstance(out['F'], (list, np.ndarray)) else out['F']
         F = np.where(np.isnan(np.asarray(F, float)), np.inf, F)

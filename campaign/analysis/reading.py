@@ -27,6 +27,8 @@ def _read(root: pathlib.Path, name: str) -> pd.DataFrame:
         df = pd.read_csv(csv, index_col=0)
         for label, r in df.iterrows():
             method = LABEL.get(str(label), str(label))
+            if m['met'].startswith(f'{method}-'):
+                method = m['met']
             rows.append({
                 'problem': csv.parent.parent.name,
                 'version': csv.parent.name,

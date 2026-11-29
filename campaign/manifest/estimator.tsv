@@ -46,3 +46,75 @@ estimator	single.schwefel	schwefel	lshade_base_D30	lshade	-	51	300000	216000	--n
 estimator	single.schwefel	schwefel	lshade_idrop-sub-ipw_D30	lshade	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
 estimator	single.schwefel	schwefel	lshade_idrop-sub-raw_D30	lshade	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
 estimator	single.schwefel	schwefel	lshade_idrop-exp-raw_D30	lshade	idrop	51	300000	216000	--n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F1_D10	ga	idrop	51	100000	59000	--func_num=1 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F1_D10	ga	idrop	51	100000	59000	--func_num=1 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F1_D10	ga	idrop	51	100000	59000	--func_num=1 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F1_D10	lshade	idrop	51	100000	59000	--func_num=1 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F1_D10	lshade	idrop	51	100000	59000	--func_num=1 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F1_D10	lshade	idrop	51	100000	59000	--func_num=1 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F5_D10	ga	idrop	51	100000	131000	--func_num=5 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F5_D10	ga	idrop	51	100000	131000	--func_num=5 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F5_D10	ga	idrop	51	100000	131000	--func_num=5 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F5_D10	lshade	idrop	51	100000	131000	--func_num=5 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F5_D10	lshade	idrop	51	100000	131000	--func_num=5 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F5_D10	lshade	idrop	51	100000	131000	--func_num=5 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F15_D10	ga	idrop	51	100000	77000	--func_num=15 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F15_D10	ga	idrop	51	100000	77000	--func_num=15 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F15_D10	ga	idrop	51	100000	77000	--func_num=15 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F15_D10	lshade	idrop	51	100000	77000	--func_num=15 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F15_D10	lshade	idrop	51	100000	77000	--func_num=15 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F15_D10	lshade	idrop	51	100000	77000	--func_num=15 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F25_D10	ga	idrop	51	100000	107000	--func_num=25 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F25_D10	ga	idrop	51	100000	107000	--func_num=25 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F25_D10	ga	idrop	51	100000	107000	--func_num=25 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F25_D10	lshade	idrop	51	100000	107000	--func_num=25 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F25_D10	lshade	idrop	51	100000	107000	--func_num=25 --n_var=10 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F25_D10	lshade	idrop	51	100000	107000	--func_num=25 --n_var=10 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F1_D30	ga	idrop	51	300000	60000	--func_num=1 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F1_D30	ga	idrop	51	300000	60000	--func_num=1 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F1_D30	ga	idrop	51	300000	60000	--func_num=1 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F1_D30	lshade	idrop	51	300000	60000	--func_num=1 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F1_D30	lshade	idrop	51	300000	60000	--func_num=1 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F1_D30	lshade	idrop	51	300000	60000	--func_num=1 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F5_D30	ga	idrop	51	300000	132000	--func_num=5 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F5_D30	ga	idrop	51	300000	132000	--func_num=5 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F5_D30	ga	idrop	51	300000	132000	--func_num=5 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F5_D30	lshade	idrop	51	300000	132000	--func_num=5 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F5_D30	lshade	idrop	51	300000	132000	--func_num=5 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F5_D30	lshade	idrop	51	300000	132000	--func_num=5 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F15_D30	ga	idrop	51	300000	78000	--func_num=15 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F15_D30	ga	idrop	51	300000	78000	--func_num=15 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F15_D30	ga	idrop	51	300000	78000	--func_num=15 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F15_D30	lshade	idrop	51	300000	78000	--func_num=15 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F15_D30	lshade	idrop	51	300000	78000	--func_num=15 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F15_D30	lshade	idrop	51	300000	78000	--func_num=15 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-sub-ipw_F25_D30	ga	idrop	51	300000	108000	--func_num=25 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	ga_idrop-sub-raw_F25_D30	ga	idrop	51	300000	108000	--func_num=25 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	ga_idrop-exp-raw_F25_D30	ga	idrop	51	300000	108000	--func_num=25 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-sub-ipw_F25_D30	lshade	idrop	51	300000	108000	--func_num=25 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=true
+estimator	single.cec2017	cec2017	lshade_idrop-sub-raw_F25_D30	lshade	idrop	51	300000	108000	--func_num=25 --n_var=30 --cec_checkpoints=True --indD_strg=substitute --indD_ipw=false
+estimator	single.cec2017	cec2017	lshade_idrop-exp-raw_F25_D30	lshade	idrop	51	300000	108000	--func_num=25 --n_var=30 --cec_checkpoints=True --indD_strg=expectation --indD_ipw=false
+estimator	single.c01	c01	ga_idrop-sub-ipw	ga	idrop	25	600000	3000	--indD_strg=substitute --indD_ipw=true --cec_checkpoints=cec2017c --n_var=30
+estimator	single.c01	c01	ga_idrop-sub-raw	ga	idrop	25	600000	3000	--indD_strg=substitute --indD_ipw=false --cec_checkpoints=cec2017c --n_var=30
+estimator	single.c01	c01	ga_idrop-exp-raw	ga	idrop	25	600000	3000	--indD_strg=expectation --indD_ipw=false --cec_checkpoints=cec2017c --n_var=30
+estimator	single.c01	c01	lshade_idrop-sub-ipw	lshade	idrop	25	600000	3000	--indD_strg=substitute --indD_ipw=true --cec_checkpoints=cec2017c --n_var=30
+estimator	single.c01	c01	lshade_idrop-sub-raw	lshade	idrop	25	600000	3000	--indD_strg=substitute --indD_ipw=false --cec_checkpoints=cec2017c --n_var=30
+estimator	single.c01	c01	lshade_idrop-exp-raw	lshade	idrop	25	600000	3000	--indD_strg=expectation --indD_ipw=false --cec_checkpoints=cec2017c --n_var=30
+estimator	single.g1	g1	ga_idrop-sub-ipw	ga	idrop	25	500000	157000	--indD_strg=substitute --indD_ipw=true --cec_checkpoints=cec2006
+estimator	single.g1	g1	ga_idrop-sub-raw	ga	idrop	25	500000	157000	--indD_strg=substitute --indD_ipw=false --cec_checkpoints=cec2006
+estimator	single.g1	g1	ga_idrop-exp-raw	ga	idrop	25	500000	157000	--indD_strg=expectation --indD_ipw=false --cec_checkpoints=cec2006
+estimator	single.g1	g1	lshade_idrop-sub-ipw	lshade	idrop	25	500000	157000	--indD_strg=substitute --indD_ipw=true --cec_checkpoints=cec2006
+estimator	single.g1	g1	lshade_idrop-sub-raw	lshade	idrop	25	500000	157000	--indD_strg=substitute --indD_ipw=false --cec_checkpoints=cec2006
+estimator	single.g1	g1	lshade_idrop-exp-raw	lshade	idrop	25	500000	157000	--indD_strg=expectation --indD_ipw=false --cec_checkpoints=cec2006
+estimator	single.rw_step_cone_pulley	rw_step_cone_pulley	ga_idrop-sub-ipw	ga	idrop	25	100000	210000	--indD_strg=substitute --indD_ipw=true --cec_checkpoints=cec2017c
+estimator	single.rw_step_cone_pulley	rw_step_cone_pulley	ga_idrop-sub-raw	ga	idrop	25	100000	210000	--indD_strg=substitute --indD_ipw=false --cec_checkpoints=cec2017c
+estimator	single.rw_step_cone_pulley	rw_step_cone_pulley	ga_idrop-exp-raw	ga	idrop	25	100000	210000	--indD_strg=expectation --indD_ipw=false --cec_checkpoints=cec2017c
+estimator	single.rw_step_cone_pulley	rw_step_cone_pulley	lshade_idrop-sub-ipw	lshade	idrop	25	100000	210000	--indD_strg=substitute --indD_ipw=true --cec_checkpoints=cec2017c
+estimator	single.rw_step_cone_pulley	rw_step_cone_pulley	lshade_idrop-sub-raw	lshade	idrop	25	100000	210000	--indD_strg=substitute --indD_ipw=false --cec_checkpoints=cec2017c
+estimator	single.rw_step_cone_pulley	rw_step_cone_pulley	lshade_idrop-exp-raw	lshade	idrop	25	100000	210000	--indD_strg=expectation --indD_ipw=false --cec_checkpoints=cec2017c
+estimator	multi.dtlz2	dtlz2	ga_idrop-sub-ipw	ga	idrop	30	23092	150000	--indD_strg=substitute --indD_ipw=true
+estimator	multi.dtlz2	dtlz2	ga_idrop-sub-raw	ga	idrop	30	23092	150000	--indD_strg=substitute --indD_ipw=false
+estimator	multi.dtlz2	dtlz2	ga_idrop-exp-raw	ga	idrop	30	23092	150000	--indD_strg=expectation --indD_ipw=false
+estimator	multi.dtlz7	dtlz7	ga_idrop-sub-ipw	ga	idrop	30	92092	156000	--indD_strg=substitute --indD_ipw=true
+estimator	multi.dtlz7	dtlz7	ga_idrop-sub-raw	ga	idrop	30	92092	156000	--indD_strg=substitute --indD_ipw=false
+estimator	multi.dtlz7	dtlz7	ga_idrop-exp-raw	ga	idrop	30	92092	156000	--indD_strg=expectation --indD_ipw=false

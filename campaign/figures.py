@@ -13,7 +13,8 @@ sys.path.insert(0, str(HERE))
 from deapsleep.src.utils.acmstyle import use_acm_style  # noqa: E402
 from plots import (  # noqa: E402
     ablation, baseline_vs_reference, critical_difference, effect_size,
-    rate_sensitivity, save_figure, win_tie_loss,
+    feasibility, fronts, rate_sensitivity, save_figure, substitution_heatmap,
+    substitution_runs, trajectories, win_tie_loss,
 )
 
 _save = save_figure
@@ -41,7 +42,8 @@ def main() -> int:
         if not path.exists():
             print(f'  (no {name}; run campaign/collect.py first)')
             return pd.DataFrame()
-        return pd.read_csv(path, index_col=0 if name.endswith('friedman.csv')
+        return pd.read_csv(path, index_col=0 if name.endswith(('friedman.csv',
+                                                                'feasibility.csv'))
                            else None)
 
     made = []
@@ -58,15 +60,24 @@ def main() -> int:
             slug = str(metric).lower()
             made += win_tie_loss(g, out, args.format, name=f'mo_win_tie_loss_{slug}')
             made += effect_size(g, out, args.format, name=f'mo_effect_size_{slug}')
+    made += feasibility(load('mo_feasibility.csv'), out, args.format)
+    made += fronts(load('fronts.csv'), out, args.format)
 
     tab = load('cec_table.csv')
     made += rate_sensitivity(tab, out, args.format)
     made += ablation(tab, out, args.format)
+    made += trajectories(load('traces.csv'), out, args.format)
     checks = sorted(tables.glob('reference_check*.csv'))
     if not checks:
         print('  (no reference_check*.csv; run campaign/validate_baselines.py first)')
     for path in checks:
         made += baseline_vs_reference(pd.read_csv(path), out, args.format)
+
+    subs = load('substitution.csv')
+    if subs.empty:
+        print('  (no substitution.csv; run campaign/substitution.py first)')
+    made += substitution_heatmap(subs, out, args.format)
+    made += substitution_runs(subs, out, args.format)
 
     for path in sorted(tables.glob('multi_baseline_check*.csv')):
         made += baseline_vs_reference(pd.read_csv(path), out, args.format,

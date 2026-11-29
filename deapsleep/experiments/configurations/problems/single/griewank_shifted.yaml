@@ -1,0 +1,9 @@
+# griewank with its optimum moved off the origin, where IDrop's 0 filler would sit on it.
+problem: griewank_shifted
+n_var: 10
+base:
+  initparams:
+    pop_size: 200
+additional:
+  generator: deapsleep.src.problems.shifted.shifted
+  base: griewank

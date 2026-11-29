@@ -96,13 +96,13 @@ PAPER_PARAMS = {
                 'sigma_0': '0.3 x the box width'},
         config={}),
     'ga': dict(
-        source='no paper: a configuration made here, stated so a reader can rebuild it',
+        source='Ganci & Correia, GECCO 2026, Table 1, single-objective column',
         params={'crossover': 'one-point, cxpb = 0.75',
                 'mutation': 'Gaussian, sigma = 0.5, mutpb = 0.1 per individual, '
                             'indpb = 0.75 per gene',
                 'selection': 'tournament, size 2',
                 'replacement': 'mu + lambda',
-                'population': '100, independent of D',
+                'population': '200, independent of D',
                 'bound handling': 'out-of-box components resampled uniformly',
                 'reference table': 'none is possible - see make_reference.py '
                                    '--host ga'},

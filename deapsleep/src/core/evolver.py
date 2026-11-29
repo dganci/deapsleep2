@@ -6,6 +6,9 @@ from deap import tools
 from deap.base import Toolbox
 from deap.tools import HallOfFame, Logbook, ParetoFront
 from deapsleep.src.dropout import IndividualDropout
+from deapsleep.src.metrics.exploration import dimension_wise_diversity
+from deapsleep.src.core import mating
+from deapsleep.src.core.pareto import ParetoArchive
 from deapsleep.src.core._evolver_budget import BudgetMixin
 from deapsleep.src.core._evolver_constraints import ConstraintMixin
 from deapsleep.src.core._evolver_rates import RateMixin
@@ -19,6 +22,11 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
     # the archive keeps the best solutions when they are accepted, 
     # even if they are later removed from the population.
     _archive = None
+
+    #: How M2 gets its subspace when it rides on M1: a mask of its own, or the
+    #: one the scoring reads. Every host honours both.
+    CX_MODES = ('independent', 'shared')
+    cx_mode = 'independent'
 
     def __init__(self, toolbox: Toolbox, **kwargs):
         self.toolbox = toolbox
@@ -46,7 +54,7 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
             try:
                 self._addOperator(
                     alias,
-                    getattr(tools, op)
+                    getattr(tools, op, None) or getattr(mating, op)
                 )
             except AttributeError as e:
                 raise ValueError(f'Unknown operator: {op}') from e
@@ -105,6 +113,7 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
             to_save_pop = []
         else:
             to_save_pop = None
+        log_div = bool(getattr(self, 'log_div', False))
 
         def _on(name):
             r = getattr(self, name, None)
@@ -116,11 +125,16 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
         self.isindD_ann = self.isindD and isinstance(self.indD_rate, Iterable)
         self.iscxD = _on('cxD_rate')
         self.iscxD_ann = self.iscxD and isinstance(self.cxD_rate, Iterable)
+        self.cx_mode = getattr(self, 'indD_cx_mode', 'independent')
+        if self.cx_mode not in self.CX_MODES:
+            raise ValueError(f'indD_cx_mode must be one of {self.CX_MODES}.')
 
         self.pop = self.toolbox.population()
         self._addStats()
         logbook = Logbook()
         logbook.header = ['gen', 'evals', 'nevals'] + self.stats.fields
+        if log_div:
+            logbook.header.append('div')
 
         if to_save_pop is not None:
             to_save_pop.append(self.pop.copy())
@@ -133,6 +147,13 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
                 f_bias=getattr(self, 'f_bias', 0.0),
                 is_permutation=bool(getattr(self, 'is_permutation', False))
             )
+            if self.isindD and not self.problem.can_drop():
+                warnings.warn(
+                    f'IDrop has nothing to drop: the problem has {self.problem.n_var} '
+                    f'variables and every mask keeps {IndividualDropout.MIN_KEEP}, so '
+                    'this run is its own baseline. The campaign does not write such '
+                    'cells; campaign/manifest/skipped.txt lists them.',
+                    RuntimeWarning, stacklevel=2)
 
         self.problem.use_dropout = False
         self._raw = getattr(self.problem, 'problem', self.problem)
@@ -161,6 +182,8 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
             theta = float(getattr(self, 'eps_theta', 0.2))
             self._eps0 = float(np.quantile([self._viol(i) for i in self.pop], theta))
         record = self.stats.compile(self._scored())
+        if log_div:
+            record['div'] = dimension_wise_diversity(self.pop)
         logbook.record(gen=0, evals=self.nevals, nevals=self.nevals, **record)
         self._update_archive(archive, self.pop)
 
@@ -174,6 +197,8 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
             scored = self._scored()
             if scored:
                 record = self.stats.compile(scored)
+                if log_div:
+                    record['div'] = dimension_wise_diversity(self.pop)
                 logbook.record(gen=gen, evals=gen_evals, nevals=self.nevals,
                                **record)
                 if to_save_pop is not None:
@@ -196,5 +221,5 @@ class Evolver(RateMixin, BudgetMixin, ConstraintMixin, EvaluationMixin):
 
     def moo(self) -> tuple[Logbook, ParetoFront]:
         '''Call the _evolve method using a ParetoFront instance.'''
-        pareto = tools.ParetoFront()
+        pareto = ParetoArchive()
         return self._evolve(pareto)

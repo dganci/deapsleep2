@@ -13,7 +13,7 @@ you back by writing files.
 ## What we are running
 
 **A cell** is one problem, one algorithm, one method, and all the repeated runs
-of that combination. One cell is one small job. The campaign is 12869 of them.
+of that combination. One cell is one small job. The campaign is 12661 of them.
 
 They are grouped into **phases**. Each phase is a plain text file, one line per
 cell, in `campaign/manifest/`. Line 7 is job 7. Nothing else decides anything, so
@@ -21,14 +21,14 @@ if you want to know what the campaign will do, read those files.
 
 | phase | cells | what it answers |
 |---|---:|---|
-| `bound` | 2784 | the 5 methods on 6 algorithms, on the standard 29 test functions |
-| `constrained` | 3216 | the same, on problems with constraints |
-| `multi` | 210 | the same, on two and three objectives, and on the five many-objective problems NSGA-III is there for |
+| `bound` | 2784 | the 5 methods on 8 algorithms, on the standard 29 test functions |
+| `constrained` | 3056 | the same, on problems with constraints |
+| `multi` | 194 | the same, on two and three objectives, and on the five many-objective problems NSGA-III is there for |
 | `ablation` | 480 | which of the three mechanisms the effect comes from |
 | `rates` | 128 | how much you should drop, and whether to decrease it over time |
-| `estimator` | 48 | what the bias correction is worth, on the problems where it is valid |
+| `estimator` | 120 | what the bias correction is worth, where it is valid and where it is not |
 | `reference` | 232 | the algorithms **without** any dropout at D = 50, the one dimension the bound phase does not run, to compare with the literature |
-| `comparisons` | 5771 | the statistics, tables and figures, from the results above |
+| `comparisons` | 5667 | the statistics, tables and figures, from the results above |
 
 The `multi` phase is NSGA-II on the two- and three-objective problems and
 **NSGA-III on five many-objective ones** - `dtlz1_m5`, `dtlz2_m5` at 5 objectives,
@@ -39,10 +39,10 @@ reference-point lattices of 210, 156 and 275.
 They were absent for a while, and the reason to add them is that below eight
 objectives NSGA-II is competitive - so a package that implements the
 reference-point method and never runs it has nothing to show for it. They cost 30
-run cells and 25 comparisons, 55 of 12869.
+run cells and 25 comparisons, 55 of 12661.
 
-**Cost**: about 5029 CPU hours. With 200 cells running at once that is a little
-under 20 hours of waiting; the phases below are submitted separately and each
+**Cost**: about 4959 CPU hours. With 200 cells running at once that is about
+25 hours of waiting; the phases below are submitted separately and each
 carries its own `%200`, so a cluster that lets them run side by side finishes in
 a fraction of it. The slowest single cell takes about 100 minutes.
 
@@ -79,7 +79,7 @@ From your own machine:
 
 ```bash
 rsync -av --exclude results --exclude .git \
-    ~/Desktop/deapsleep/ user@login:~/deapsleep/
+    ~/Desktop/deapsleep/ user@login:~/deapsleep2/
 ```
 
 The benchmark problems need data files from the competition organisers. They are
@@ -96,7 +96,7 @@ rsync -av ~/CEC2017 ~/CEC2017-BoundContrained user@login:~/
 
 ```bash
 ssh user@login
-cd ~/deapsleep
+cd ~/deapsleep2
 mkdir -p logs
 python3 campaign/make_manifest.py --estimate
 ```
@@ -144,6 +144,20 @@ tail -f logs/setup_*.out # what is it doing?
 **Do not go further until the last line says `setup complete`.** If it stops
 earlier, the line above says what is missing.
 
+### Step 3a - your own shell
+
+The setup installs miniconda with `-b -p`, which does not touch `.bashrc`, so a
+fresh login shell has no `conda` and no package. The sbatch scripts source it
+themselves; everything you type on the login node from here on needs this first,
+once per session:
+
+```bash
+source ~/miniconda3/etc/profile.d/conda.sh && conda activate deapsleep2
+```
+
+Without it `python3 campaign/preflight.py` and the collecting steps run the
+system interpreter, which has never heard of `deapsleep`.
+
 ---
 
 ## Step 3b - the preflight, which costs ten minutes and can save a day
@@ -171,13 +185,23 @@ phases until it passes.**
 ## Step 4 - submit the phases
 
 ```bash
-PHASE=bound       sbatch --array=1-2784%200 --time=02:00:00 campaign/run.sbatch
-PHASE=constrained sbatch --array=1-3216%200 --time=02:00:00 campaign/run.sbatch
-PHASE=multi       sbatch --array=1-210%70   --time=01:00:00 campaign/run.sbatch
-PHASE=ablation    sbatch --array=1-480%120  --time=01:30:00 campaign/run.sbatch
-PHASE=rates       sbatch --array=1-128%64   --time=01:30:00 campaign/run.sbatch
-PHASE=estimator   sbatch --array=1-48%48   --time=02:00:00 campaign/run.sbatch
-PHASE=reference   sbatch --array=1-232%150  --time=03:00:00 campaign/run.sbatch
+PHASE=bound       sbatch --array=1-2784%200 --time=06:00:00 campaign/run.sbatch
+PHASE=constrained sbatch --array=1-3056%200 --time=12:00:00 campaign/run.sbatch
+PHASE=multi       sbatch --array=1-194%70   --time=12:00:00 campaign/run.sbatch
+PHASE=ablation    sbatch --array=1-480%120  --time=04:00:00 campaign/run.sbatch
+PHASE=rates       sbatch --array=1-128%64   --time=04:00:00 campaign/run.sbatch
+PHASE=estimator   sbatch --array=1-120%120  --time=06:00:00 campaign/run.sbatch
+PHASE=reference   sbatch --array=1-232%150  --time=24:00:00 campaign/run.sbatch
+```
+
+The re-evaluation of the GECCO paper has a manifest and a results folder for
+each of its configurations and budgets:
+
+```bash
+for c in paper standard; do for p in gens fes; do
+  python campaign/make_manifest.py --paper $c $p --out campaign/manifest/paper-$c-$p
+  DEAPSLEEP_RESULTS=$HOME/deapsleep2-results-paper-$c-$p ./campaign/submit.sh paper --manifest campaign/manifest/paper-$c-$p --concurrent 60
+done; done
 ```
 
 Reading one of those lines:
@@ -186,22 +210,61 @@ Reading one of those lines:
 - `--array=1-2784` - run lines 1 to 2784, as 2784 separate jobs.
 - `%200` - but never more than 200 at the same time. This is politeness towards
   the other users, and it also keeps the shared filesystem from being hammered.
-- `--time=02:00:00` - kill any single cell that runs longer than two hours.
-  Generous: the slowest cell at this limit is about 61 minutes. The limits differ
-  per phase and each line carries its own; they come from
+- `--time=06:00:00` - kill any single cell that runs longer than six hours.
+  The limits are set from what the cells took on the cluster, not from the
+  estimate, which gets the median right and the tail wrong: on the first run
+  128 cells were killed at limits of one to three hours. They differ per phase
+  and each line carries its own; they come from
   `TIME_LIMITS` in `campaign/cells/cost.py`, and a test refuses any limit less
   than 1.5x the longest cell of its phase.
 
 Each `sbatch` prints a job number. Write it down; you need it in step 5.
 
-Some clusters refuse arrays above a certain size. Check with
-`scontrol show config | grep MaxArraySize`. If yours is smaller than 3216, split
-the phase:
+Some clusters refuse large arrays. `MaxArraySize` caps the highest task
+*index*, not the number of tasks - with the common default of 1001 no line past
+1000 can be submitted at all, however the range is cut, and `submit.sh` says so
+before `sbatch` does. Split the files instead, into pieces that each start at line
+1, in a directory of their own, and submit each piece as a phase. The first
+column of every line still names the phase it belongs to, so a piece runs, writes
+and is collected exactly as the whole would:
 
 ```bash
-PHASE=bound sbatch --array=1-1000%200    campaign/run.sbatch
-PHASE=bound sbatch --array=1001-2000%200 campaign/run.sbatch
-PHASE=bound sbatch --array=2001-2784%200 campaign/run.sbatch
+N=$(( $(scontrol show config | awk '/^MaxArraySize/ {print $3}') - 1 ))
+D=campaign/manifest/split && mkdir -p $D && cp campaign/manifest/*.tsv campaign/manifest/skipped.txt $D/
+for p in bound constrained comparisons; do split -l $N -d --additional-suffix=.tsv $D/$p.tsv $D/$p-part; done
+./campaign/submit.sh bound-part00 --manifest $D --time 02:00:00
+```
+
+and so on for every `-partNN` file. `--time` has to be given: the limits are kept
+per phase, and `bound-part00` is not one. `collect.py --manifest $D` audits
+the directory as it is, pieces and wholes alike.
+
+### Which mask M2 varies in
+
+When IDrop carries M2, the subspace the variation writes in is either the one
+the scoring read or a second draw at the same rate. The campaign runs the first,
+which is `indD_cx_mode: shared` in `idrop.yaml`, and it already measures the
+second against it: in the ablation phase `abl-110c` is the pair sharing one mask
+and `abl-110` is `m1,m2`, the same two mechanisms drawn apart, on the same
+functions and hosts, and the comparisons pair them.
+
+To run *everything* the other way instead, write a manifest for it and give it
+its own results tree - the version names are the same under either reading, so
+one campaign written over the other leaves a tree that is half each with nothing
+on disk saying which:
+
+```bash
+python3 campaign/make_manifest.py --cx-mode independent --out campaign/manifest/independent
+DEAPSLEEP_RESULTS=$HOME/deapsleep2-results-independent ./campaign/submit.sh bound --manifest campaign/manifest/independent
+```
+
+and the same for every phase; `submit.sh` counts the manifest and prints the
+results directory before it submits. Collect and draw into places of their own
+too, or the tables and figures land on the main campaign's:
+
+```bash
+python3 campaign/collect.py --results ~/deapsleep2-results-independent --manifest campaign/manifest/independent --out campaign/tables-independent
+python3 campaign/figures.py --tables campaign/tables-independent --out campaign/figures-independent
 ```
 
 ---
@@ -212,16 +275,16 @@ This phase reads the results of the others, so it must run last. Rather than
 waiting and watching, tell the cluster to start it by itself:
 
 ```bash
-JOB_BOUND=$(PHASE=bound sbatch --parsable --array=1-2784%200 --time=02:00:00 campaign/run.sbatch)
-JOB_CONS=$(PHASE=constrained sbatch --parsable --array=1-3216%200 --time=02:00:00 campaign/run.sbatch)
-JOB_MULTI=$(PHASE=multi sbatch --parsable --array=1-210%70 --time=01:00:00 campaign/run.sbatch)
-JOB_ABL=$(PHASE=ablation sbatch --parsable --array=1-480%120 --time=01:30:00 campaign/run.sbatch)
-JOB_RATES=$(PHASE=rates sbatch --parsable --array=1-128%64 --time=01:30:00 campaign/run.sbatch)
-JOB_EST=$(PHASE=estimator sbatch --parsable --array=1-48%48 --time=02:00:00 campaign/run.sbatch)
+JOB_BOUND=$(PHASE=bound sbatch --parsable --array=1-2784%200 --time=06:00:00 campaign/run.sbatch)
+JOB_CONS=$(PHASE=constrained sbatch --parsable --array=1-3056%200 --time=12:00:00 campaign/run.sbatch)
+JOB_MULTI=$(PHASE=multi sbatch --parsable --array=1-194%70 --time=12:00:00 campaign/run.sbatch)
+JOB_ABL=$(PHASE=ablation sbatch --parsable --array=1-480%120 --time=04:00:00 campaign/run.sbatch)
+JOB_RATES=$(PHASE=rates sbatch --parsable --array=1-128%64 --time=04:00:00 campaign/run.sbatch)
+JOB_EST=$(PHASE=estimator sbatch --parsable --array=1-120%120 --time=06:00:00 campaign/run.sbatch)
 
 PHASE=comparisons sbatch \
     --dependency=afterok:$JOB_BOUND:$JOB_CONS:$JOB_MULTI:$JOB_ABL:$JOB_RATES:$JOB_EST \
-    --array=1-5771%200 --time=00:30:00 --mem=4G campaign/run.sbatch
+    --array=1-5667%200 --time=00:30:00 --mem=4G campaign/run.sbatch
 ```
 
 `afterok` means "start when those jobs have finished, and only if they
@@ -241,7 +304,7 @@ same problem, same budget - and produces the tables and figures.
 Back on the login node; this only reads files.
 
 ```bash
-python3 campaign/collect.py --results ~/deapsleep-results
+python3 campaign/collect.py --results ~/deapsleep2-results
 python3 campaign/figures.py --tables campaign/tables --out campaign/figures
 ```
 
@@ -276,7 +339,10 @@ It writes into `campaign/tables/`:
   ran but left nothing readable, and **ran but were never compared**. The last
   group is the one that hides: the run writes the hall of fame and the comparison
   writes the table, so a cell whose comparison never happened looks finished from
-  the outside and appears in no table at all.
+  the outside and appears in no table at all. A fourth group is not a gap: the
+  176 IDrop cells on problems of two variables, which the manifest does not
+  write because IDrop always keeps two and would drop nothing there. They come
+  from `skipped.txt` beside the manifests, each with its size.
 
 **Open `missing.txt` first, every time.** A campaign with holes in it still
 produces averages, and they will be wrong in a way nobody notices.
@@ -288,6 +354,47 @@ than 1, 0.01 and 0.0001. On constrained problems with more than one objective,
 the same question is the feasible share in `mo_table.csv`, and a run that never
 found a feasible solution contributes no IGD - its points are not solutions, and
 measuring the distance to them reports a number about nothing.
+
+---
+
+## Step 6b - the substitution vectors, which need no results at all
+
+`indD_strg=substitute` fills a dropped variable with 1 when zeroing it empties
+the objective and with 0 otherwise. Which it is, is decided once per run by a
+scan over the variables, before any generation - so the vector can be had from
+the scan alone, without running the campaign:
+
+```bash
+python3 campaign/substitution.py
+python3 campaign/figures.py --tables campaign/tables --out campaign/figures
+```
+
+It writes **`substitution.csv`** - one line per run of every instance the
+`bound` and `estimator` phases name, with the vector as digits, the seed, and
+the strategy the campaign actually configures there. `--phase` takes another
+phase, `--runs` fewer runs for a quick look.
+
+The figures group it the way the question is asked - by function, over all the
+runs of that function:
+
+- **`substitution_D*`** - one panel per dimension: how often the scan writes 1,
+  per variable, one row per instance.
+- **`substitution_runs_D*`** - the raw binary vectors, run by run, and only for
+  the instances whose runs disagree. Where they all agree there is nothing in it
+  that the panel above does not already show.
+
+As it stands the scan writes 0 on every instance but one, 25 entries of 67080
+being 1 - which is worth knowing before reading the estimator phase, because
+where the filler is always 0 `sub-ipw` and `sub-raw` differ by the correction
+alone and not by what they put in the gap.
+
+The one is `rw_step_cone_pulley`, and it is the case the rule exists for: in
+every one of its 25 runs the scan marks exactly the fifth variable, the belt
+width, and zeroing it sends the objective to 0 - the weight is a product with it.
+
+The scan asks whether zeroing a variable leaves `|F| < 1e-6`. It used to ask
+`F < 1e-6`, which every variable of a negative objective passes: `g1`, at about
+-169 where it is scanned, had all 13 marked critical in all 25 runs.
 
 ---
 
@@ -362,6 +469,11 @@ A rate is not a filter, because a rate is not a cell: `rates` is the phase that
 sweeps it, and a one-off rate is an argument to a run -
 `--indD_rate=0.75` or `--indD_rate=[0.75,0.05]` for the annealed schedule.
 
+`--cx-mode` is not a filter either: it keeps every cell and writes
+`--indD_cx_mode` onto the ones that carry IDrop, so the whole campaign can be
+run under either reading of M2's subspace. See **Which mask M2 varies in** above
+for why a second campaign needs its own results tree.
+
 **The submission** is `campaign/submit.sh`. It reads `site.env`, counts the
 manifest, and prints exactly what it will run before running it:
 
@@ -401,7 +513,7 @@ checks:
 
 ```bash
 python3 campaign/validate_baselines.py --params
-python3 campaign/validate_baselines.py --results ~/deapsleep-results \
+python3 campaign/validate_baselines.py --results ~/deapsleep2-results \
     --reference campaign/references/lshade_cec2017.csv
 ```
 
@@ -476,10 +588,10 @@ two happened to start. The seed belongs to the problem, not to the job number.
 
 **Results go on scratch, not in your home directory.** The campaign writes tens
 of thousands of files. `DEAPSLEEP_RESULTS` decides where; the default is
-`~/deapsleep-results`.
+`~/deapsleep2-results`.
 
 ```bash
-export DEAPSLEEP_RESULTS=/scratch/$USER/deapsleep-results
+export DEAPSLEEP_RESULTS=/scratch/$USER/deapsleep2-results
 ```
 
 **One core each.** The scripts set `OMP_NUM_THREADS=1` and friends. Without it,

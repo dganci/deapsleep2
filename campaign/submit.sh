@@ -58,6 +58,19 @@ elif [[ "$ARRAY" != *%* ]]; then
     ARRAY="${ARRAY}%${MAX_CONCURRENT}"
 fi
 
+# MaxArraySize caps the highest task index, not the number of tasks: past it
+# sbatch says only "Invalid job array specification", however the range is cut
+# without scontrol (a laptop, a dry run) there is no cap to read, and under
+# pipefail a missing command would end the script without a word
+CAP=$(scontrol show config 2>/dev/null | awk '/^MaxArraySize/ {print $3 - 1}' || true)
+LAST=${ARRAY%%%*}
+LAST=${LAST##*[-,]}
+if [ -n "$CAP" ] && [ -n "$LAST" ] && [ -z "${LAST//[0-9]/}" ] && [ "$LAST" -gt "$CAP" ]; then
+    echo "$PHASE: line $LAST is past $CAP, the highest array index this cluster" >&2
+    echo "accepts (MaxArraySize). Split the file - campaign/README.md, step 4." >&2
+    exit 1
+fi
+
 if [ -z "$TIME" ]; then
     TIME=$(python3 - "$PHASE" <<'PY' 2>/dev/null || true
 import sys, pathlib

@@ -1,9 +1,12 @@
+# Ma & Wang (2019) suite, three objectives, NSGA-III as Deb & Jain (2014): N = 92
+# from Table I, SBX (p = 1, eta = 30), polynomial mutation (1/n, eta = 20). The
+# suite gives no budget; 100000 evaluations, as later MW studies run it.
 problem: mw4
 n_var: 15
 n_runs: 30
 base:
   initparams:
-    pop_size: 200
+    pop_size: 92
     weights:
     - -1.0
     - -1.0
@@ -13,14 +16,14 @@ base:
     n_obj: 3
     indD_strg: expectation
     indD_ipw: false
-    ngen: 500
+    ngen: 1086
     mate: cxSimulatedBinaryBounded
-    eta_cx: 15
-    cxpb: 0.9
+    eta_cx: 30
+    cxpb: 1.0
     mutate: mutPolynomialBounded
     eta_mut: 20
-    mutpb: 0.3
+    mutpb: 1.0
     indpb: 0.0667
-    select: selNSGA2
-    nd: standard
-    replacement_operator: mu_plus_lambda_nsga2
+    select: selRandom
+    nd: log
+    replacement_operator: mu_plus_lambda_nsga3

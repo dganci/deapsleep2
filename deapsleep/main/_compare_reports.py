@@ -16,9 +16,6 @@ class ReportMixin:
         pha.show_grouped(self.path2, 'boxplot.png')
         pha.save_summary(self.path2, 'summary.txt')
 
-        distrib1 = d_.get_distrib(loglists[self.v1], self.stat, -1)
-        distrib2 = d_.get_distrib(loglists[self.v2], self.stat, -1)
-
         metrics = d_.SOPerformanceMetrics(
             agg_logs, loglists, self.stat,
             target=self.optimum,
@@ -59,6 +56,10 @@ class ReportMixin:
             f.write(tabulate(table, headers='keys', tablefmt='grid',
                              floatfmt=['', *fmt]))
 
+        # the best solution each run found, as the table reports it: the last
+        # population's best is worse wherever the replacement is not elitist
+        distrib1, distrib2 = (groups[v].sort_values('Run')['Raw'].to_numpy()
+                              for v in (self.v1, self.v2))
         M, p_val = wilcoxon(distrib1, distrib2)
         eff = a12(distrib2, distrib1)
         size = ('negligible' if abs(eff - 0.5) < 0.06 else

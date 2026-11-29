@@ -1,9 +1,12 @@
+# Ma & Wang (2019) suite, NSGA-II as Deb, Pratap, Agarwal & Meyarivan (2002):
+# N = 100, SBX (p = 0.9, eta = 20), polynomial mutation (1/n, eta = 20). The suite
+# gives no budget; 100000 evaluations, as later MW studies run it.
 problem: mw5
 n_var: 15
 n_runs: 30
 base:
   initparams:
-    pop_size: 200
+    pop_size: 100
     weights:
     - -1.0
     - -1.0
@@ -12,14 +15,14 @@ base:
     n_obj: 2
     indD_strg: expectation
     indD_ipw: false
-    ngen: 500
+    ngen: 999
     mate: cxSimulatedBinaryBounded
-    eta_cx: 15
+    eta_cx: 20
     cxpb: 0.9
     mutate: mutPolynomialBounded
     eta_mut: 20
-    mutpb: 0.3
+    mutpb: 1.0
     indpb: 0.0667
-    select: selNSGA2
+    select: selCrowdedTournament
     nd: standard
     replacement_operator: mu_plus_lambda_nsga2

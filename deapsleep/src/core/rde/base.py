@@ -120,6 +120,7 @@ class RDEBase(SuccessRateMixin, VariationMixin, DEEvolver):
             trial = self.toolbox.clone(self.front[chosen])
             trial[:] = u.tolist()
             del trial.fitness.values
+            self._wear_mask(trial, self._shared)
 
             base = self.front[chosen]
             spent, rivals = self._screen([base], [trial], p_ex)

@@ -55,3 +55,8 @@ deapsleep/src/problems/cec2017c/inputData/
 
 *.toml
 *.ini
+# the manifests of the paper (README.md)
+!campaign/manifest/paper-*/*.tsv
+!campaign/manifest/fbias-*/*.tsv
+!campaign/manifest/recompare-*/*.tsv
+!campaign/manifest/xpl*/*.tsv

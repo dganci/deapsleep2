@@ -7,3 +7,7 @@ base:
     indD_strg: substitute
     indD_ipw: true
     indD_cx: true
+    # one mask, as section 2.3 reads: the variation writes in the subspace
+    # the scoring read. 'independent' draws a second one at the same rate,
+    # which is what the ablation's m1,m2 cell already measures against this
+    indD_cx_mode: shared

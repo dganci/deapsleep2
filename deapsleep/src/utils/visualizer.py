@@ -48,5 +48,7 @@ class Visualizer(_RunPlots, _SpreadPlots, _FrontPlots):
         head = (rf'\textbf{{{name}}} - {rest}' if is_acm()
                 else f'{self.probname.capitalize()} - {self.version} - {what}')
         ax.set_title(head, fontsize=size, pad=size * 1.9)
-        ax.text(0.5, 1.0 + dy, escape(subtitle), transform=ax.transAxes,
-                ha='center', va='bottom', fontsize=SUBTITLE_FONTSIZE)
+        # an Axes3D reads text(x, y, z, s); text2D is its text in axes coordinates
+        put = getattr(ax, 'text2D', ax.text)
+        put(0.5, 1.0 + dy, escape(subtitle), transform=ax.transAxes,
+            ha='center', va='bottom', fontsize=SUBTITLE_FONTSIZE)

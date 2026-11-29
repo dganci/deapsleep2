@@ -8,11 +8,14 @@ class ScreeningMixin: # M1
         if not self.isindD: # no IDrop
             return self._evalInvalid(trials), rivals
 
-        exempt = (
-            np.random.rand(len(rivals)) < p_ex if p_ex > 0.0
-            else np.zeros(len(rivals), dtype=bool)
-        )
+        # a trial built under a shared mask already carries its exemption and
+        # its subspace; otherwise both are drawn here, as they always were
+        exempt = self._exemptions(trials, p_ex)
         clones = [self.toolbox.clone(r) for r in rivals]
+        for clone, trial in zip(clones, trials):
+            pin = getattr(trial, 'cx_mask', None)
+            if pin is not None:
+                clone.cx_mask = pin
         full_mask = np.ones(self.problem.n_var, dtype=bool)
         evals = 0
 

@@ -22,6 +22,15 @@ def _manifest_rows(manifest_dir: pathlib.Path):
                 runs.add((key, False))
     return sorted(runs), sorted(comparisons)
 
+def skipped(manifest_dir=None) -> list:
+    '''The cells the manifest left out by design, as its skipped.txt names them.'''
+    path = (manifest_dir or (HERE / 'manifest')) / 'skipped.txt'
+    if not path.exists():
+        return []
+    lines = [ln for ln in path.read_text().splitlines()
+             if ln.strip() and not ln.startswith('#')]
+    return [tuple(ln.split('\t')) for ln in lines[1:]]
+
 def audit(root: pathlib.Path, tab: pd.DataFrame, manifest_dir=None,
           mo: pd.DataFrame | None = None):
     '''Split the campaign into what is absent, what is present but unusable.'''

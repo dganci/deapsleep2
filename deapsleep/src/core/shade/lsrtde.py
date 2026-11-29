@@ -102,6 +102,7 @@ class LSRTDEEvolver(SuccessRateMixin, DEEvolver):
             trial = self.toolbox.clone(self.xnew[b])
             trial[:] = u.tolist()
             del trial.fitness.values
+            self._wear_mask(trial, self._shared)
 
             e, rivals = self._screen([self.xnew[b]], [trial], p_ex)
             evals += e

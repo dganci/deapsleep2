@@ -1,11 +1,15 @@
 import pathlib
 from setuptools import find_packages, setup
 
-with open('requirements.txt') as f:
+HERE = pathlib.Path(__file__).parent
+
+with (HERE / 'requirements.txt').open() as f:
     install_requires = [
         r.strip() for r in f
         if r.strip() and not r.lstrip().startswith('#')
     ]
+
+README = HERE / 'README.md'
 
 setup(
     name='deapsleep',
@@ -31,12 +35,12 @@ setup(
     license='GNU Lesser General Public License v3 (LGPLv3)',
     description=('DeapSleep is a DEAP-based evolutionary computation toolkit '
                  'for testing dropout in genetic algorithms'),
-    long_description=(pathlib.Path(__file__).parent / 'README.md').read_text(
-        encoding='utf-8'),
+    long_description=(README.read_text(encoding='utf-8')
+                      if README.exists() else ''),
     long_description_content_type='text/markdown',
     author='D. Ganci',
     author_email='daniele.ganci@studio.unibo.it',
-    url='https://github.com/dganci/deapsleep',
+    url='https://github.com/dganci/deapsleep2',
     entry_points={
         'console_scripts': [
             'deapsleep-gui = app.start:main_app',

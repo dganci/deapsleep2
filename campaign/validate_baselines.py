@@ -24,7 +24,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--params', action='store_true')
-    ap.add_argument('--results', default='~/deapsleep-results')
+    ap.add_argument('--results', default='~/deapsleep2-results')
     ap.add_argument('--reference', default=None)
     ap.add_argument('--suite', default='cec2017')
     ap.add_argument('--allow-other-suite', action='store_true',

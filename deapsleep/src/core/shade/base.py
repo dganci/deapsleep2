@@ -94,7 +94,7 @@ class SHADEBase(DEEvolver):
         trial = self.toolbox.clone(self.pop[i])
         trial[:] = self._trial(X, i).tolist()
         del trial.fitness.values
-        return trial
+        return self._wear_mask(trial, self._shared)
 
     def _accept(self, i: int, trial, sf, scr, dfs) -> bool:
         '''Apply the exact comparison.'''

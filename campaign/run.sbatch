@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=deapsleep
+#SBATCH --job-name=deapsleep2
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --error=logs/%x_%A_%a.err
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
-#SBATCH --time=03:00:00
+#SBATCH --time=24:00:00
 
 # jobs are executed parallely; one job per core
 
@@ -28,7 +28,7 @@ if [ -z "${SLURM_ARRAY_TASK_ID:-}" ]; then
     exit 1
 fi
 
-for where in "${SLURM_SUBMIT_DIR:-.}" "$HOME/deapsleep"; do
+for where in "${SLURM_SUBMIT_DIR:-.}" "$HOME/deapsleep2"; do
     if [ -f "$where/campaign/site.env" ]; then
         # shellcheck disable=SC1091
         source "$where/campaign/site.env"
@@ -36,8 +36,8 @@ for where in "${SLURM_SUBMIT_DIR:-.}" "$HOME/deapsleep"; do
     fi
 done
 
-ROOT="${ROOT:-$HOME/deapsleep}"
-export DEAPSLEEP_RESULTS="${DEAPSLEEP_RESULTS:-$HOME/deapsleep-results}"
+ROOT="${ROOT:-$HOME/deapsleep2}"
+export DEAPSLEEP_RESULTS="${DEAPSLEEP_RESULTS:-$HOME/deapsleep2-results}"
 cd "$ROOT"
 
 MANIFEST_DIR="${MANIFEST_DIR:-campaign/manifest}"

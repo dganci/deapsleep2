@@ -8,7 +8,7 @@ base:
     pop_size: auto
   evolparams:
     algorithm: lshade
-    budget: 100000
+    budget: 200000
     hof: 10
     cec_checkpoints: cec2017c
 additional:

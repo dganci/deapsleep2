@@ -1,3 +1,5 @@
+# Deb, Pratap, Agarwal & Meyarivan (2002): NSGA-II, N = 100, 250 generations,
+# SBX (p = 0.9, eta = 20), polynomial mutation of every offspring (1/n, eta = 20).
 problem: zdt1
 n_var: 30
 n_runs: 30
@@ -6,20 +8,20 @@ base:
     weights:
     - -1.0
     - -1.0
-    pop_size: 200
+    pop_size: 100
   evolparams:
     algorithm: ga
-    ngen: 500
+    ngen: 250
     n_obj: 2
     indD_strg: expectation
     indD_ipw: false
     mate: cxSimulatedBinaryBounded
-    eta_cx: 15
+    eta_cx: 20
     cxpb: 0.9
     mutate: mutPolynomialBounded
     eta_mut: 20
-    mutpb: 0.3
+    mutpb: 1.0
     indpb: 0.0333
-    select: selNSGA2
+    select: selCrowdedTournament
     replacement_operator: mu_plus_lambda_nsga2
     nd: standard

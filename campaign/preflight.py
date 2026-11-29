@@ -20,7 +20,8 @@ RUN_PHASES = ('bound', 'constrained', 'multi', 'ablation', 'rates', 'estimator',
               'reference')
 
 PER_HOST = {'rates': 4} # n. of comparisons w/ different rates, to keep for sensitivity analysis
-WANTED_FIGURES = ('rate_sensitivity', 'ablation')
+WANTED_FIGURES = ('rate_sensitivity', 'ablation',
+                  'substitution_D10', 'substitution_D30')
 
 def cells_by_phase() -> dict:
     '''Every run cell of every phase (folder, version).'''
@@ -170,6 +171,10 @@ def main() -> int:
     tables = out / 'tables'
     for step in ([sys.executable, str(HERE / 'collect.py'),
                   '--results', str(out / 'results'), '--out', str(tables)],
+                 # before figures.py, which draws whatever table it finds: the scan
+                 # reads no results, so two runs of one phase exercise the whole path
+                 [sys.executable, str(HERE / 'substitution.py'), '--phase', 'estimator',
+                  '--runs', '2', '--out', str(tables / 'substitution.csv')],
                  [sys.executable, str(HERE / 'figures.py'), '--tables', str(tables),
                   '--out', str(out / 'figures'), '--format', 'png']):
         print(f'\n--- {pathlib.Path(step[1]).name}')

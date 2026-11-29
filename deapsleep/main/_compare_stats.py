@@ -5,6 +5,10 @@ LOWER_IS_BETTER = {'Hypervolume': False}
 
 def wilcoxon(a, b):
     a, b = np.asarray(a, float), np.asarray(b, float)
+    # run i of either cell starts from the instance's seed + i, so when one ran
+    # more - a bound baseline's 51 against a rate cell's 30 - the first n are the pairs
+    n = min(a.size, b.size)
+    a, b = a[:n], b[:n]
     if a.size < 2 or np.allclose(a, b):
         return 0.0, 1.0
     # zero_method='zsplit', coherently with campaign/collect.py

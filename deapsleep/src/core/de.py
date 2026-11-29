@@ -30,12 +30,6 @@ class DEEvolver(ScreeningMixin, Evolver):
         '''Returns the cx rate for target i (adaptive variants override this).'''
         return self.CR
 
-    def _cx_mask(self, n_var: int) -> np.ndarray:
-        '''Returns the positions the cx may touch (all of them unless M2 is active).'''
-        if getattr(self.problem, 'use_cx_dropout', False):
-            return self.problem._cx_mask()
-        return np.ones(n_var, dtype=bool)
-
     def _binomial_with_cr(self, cr: float, n_var: int, allowed=None) -> np.ndarray:
         '''Returns a binomial crossover mask at rate cr, one gene always from the mutant.'''
         allowed = self._cx_mask(n_var) if allowed is None else allowed
@@ -92,7 +86,7 @@ class DEEvolver(ScreeningMixin, Evolver):
             trial = self.toolbox.clone(self.pop[i])
             trial[:] = self._trial(X, i).tolist()
             del trial.fitness.values
-            trials.append(trial)
+            trials.append(self._wear_mask(trial, self._shared))
 
         evals, rivals = self._screen([self.pop[i] for i in targets], trials, p_ex)
         gen_evals += evals

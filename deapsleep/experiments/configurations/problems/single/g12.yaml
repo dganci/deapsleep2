@@ -11,3 +11,5 @@ base:
     budget: 500000
     cec_checkpoints: cec2006
     hof: 10
+additional:
+  generator: deapsleep.src.problems.gsuite.g12
